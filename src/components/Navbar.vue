@@ -1,152 +1,44 @@
 <template>
   <div>
-    <nav class="bg-white shadow-lg fixed top-0 w-full sticky-navbar z-50">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center justify-between h-16">
-          <!-- Hamburger Button -->
-          <div class="p-4 sm:hidden">
-            <button
-              @click="toggleSidebar"
-              id="hamburgerButton"
-              class="text-blue-500 focus:outline-none"
-            >
-              <svg
-                class="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"
-                ></path>
-              </svg>
+    <nav class="fixed top-0 z-50 w-full border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur dark:border-gray-800/60 dark:bg-gray-900/70">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
+        <!-- Mobile -->
+        <div class="p-1 sm:hidden">
+          <button @click="toggleSidebar" id="hamburgerButton" class="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-gray-800" aria-label="Open menu">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+        <!-- Sidebar -->
+        <div :class="['fixed top-0 left-0 z-50 h-full w-64 transform border-r border-slate-200 bg-white p-4 shadow transition-transform dark:border-gray-800 dark:bg-gray-900', isSidebarOpen ? 'translate-x-0' : '-translate-x-full']">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-base font-semibold text-slate-800 dark:text-slate-200">Menu</span>
+            <button @click="toggleSidebar" class="rounded p-1 text-slate-500 hover:bg-slate-100 focus:outline-none dark:text-slate-400 dark:hover:bg-gray-800" aria-label="Close menu">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
-
-          <!-- Sidebar -->
-          <div
-            :class="[
-              'fixed top-0 left-0 h-full w-64 bg-white  transform transition-transform',
-              isSidebarOpen ? 'translate-x-0' : '-translate-x-full',
-            ]"
-          >
-            <div class="p-4">
-              <button
-                @click="toggleSidebar"
-                class="text-red-500 focus:outline-none mb-4"
-              >
-                <svg
-                  class="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  ></path>
-                </svg>
-              </button>
-              <nav aria-label="breadcrumb">
-                <ol
-                  class="bg-white p-2 rounded-md shadow-md flex flex-col space-y-2"
-                >
-                  <li>
-                    <button
-                      class="text-blue-500 hover:underline"
-                      @click="logout"
-                    >
-                      Logout
-                    </button>
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
-
-          <div class="flex-shrink-0">
-            <router-link to="/" class="text-xl font-bold text-gray-800"
-              >Health Checker</router-link
-            >
-          </div>
-
-          <!-- Input Search -->
-          <!-- <div class="row mt-3">
-          <div class="col">
-            <div class="input-group mb-3">
-              <input
-                v-model="searchQuery"
-                type="text"
-                class="form-control"
-                placeholder="Cari Barang..."
-                aria-label="Cari"
-                aria-describedby="basic-addon1"
-                @input="searchBarang"
-              />
-              <div class="input-group-prepend">
-                <span class="input-group-text" id="basic-addon1">
-                  <b-icon-search></b-icon-search>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div> -->
-
-          <!-- Menampilkan daftar barang -->
-          <!-- <div v-if="searchResults.length > 0">
-          <h2>Hasil Pencarian:</h2>
-          <ul>
-            <li v-for="barang in searchResults" :key="barang.kode_barang">{{ barang.nama_barang }}</li>
-          </ul>
+          <nav aria-label="Sidebar navigation" class="space-y-2">
+            <button class="text-left text-blue-600 hover:underline" @click="logout">Logout</button>
+          </nav>
         </div>
-        <div v-else>
-          <p>Tidak ada barang ditemukan.</p>
-        </div> -->
 
-          <div class="hidden md:block">
-            <div class="ml-10 flex items-baseline space-x-4">
+        <!-- Brand -->
+        <div class="flex-shrink-0">
+          <router-link to="/" class="text-xl font-bold text-slate-900 hover:opacity-90 dark:text-slate-100">Health Checker</router-link>
+        </div>
 
-              <router-link
-                to="/Planner"
-                class="text-gray-800 hover:text-gray-600"
-                >Dashboard</router-link
-              >
-
-              <router-link
-                to="/Chat"
-                class="text-gray-800 hover:text-gray-600"
-                >Konsultasi</router-link
-              >
-
-              <router-link
-                to="/Profile"
-                class="text-gray-800 hover:text-gray-600"
-                >Account</router-link
-              >
-
-              <div class="flex-row relative">
-                <a
-                  href="#"
-                  class="inline-block text-sm px-4 py-2 leading-none border-black rounded text-black border-white hover:border-transparent hover:text-natural-900 hover:bg-blue mt-4 lg:mt-0"
-                  @click="logout"
-                  >Logout</a
-                >
-              </div>
-            </div>
+        <!-- Links -->
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-6">
+            <router-link to="/Planner" class="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Dashboard</router-link>
+            <router-link to="/Chat" class="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Konsultasi</router-link>
+            <router-link to="/Profile" class="text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Account</router-link>
+            <button @click="logout" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:border-gray-700 dark:text-slate-200 dark:hover:bg-gray-800">Logout</button>
           </div>
+        </div>
 
-          <!-- component -->
-          <div class="flex items-center">
-            <div class="relative py-2">
-            </div>
-          </div>
+        <div class="flex items-center md:hidden">
+          <button @click="logout" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:border-gray-700 dark:text-slate-200 dark:hover:bg-gray-800">Logout</button>
         </div>
       </div>
     </nav>
@@ -164,36 +56,22 @@ const toggleSidebar = () => {
   isSidebarOpen.value = !isSidebarOpen.value;
 };
 
-
 const logout = async () => {
   const token = localStorage.getItem("token");
-  console.log("Token from localStorage:", token); // Debugging tambahan
-  if (!token) {
-    console.error("No token found");
-    return;
-  }
+  if (!token) return;
   try {
     const response = await axios.delete(`${apiUrl}/logout`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
-
     if (response.status === 200) {
-      // Memeriksa respons status
       localStorage.removeItem("token");
-      // Redirect to login page or perform any other action
       window.location.href = "/";
-    } else {
-      console.error("Logout failed", response.data);
-      // Handle logout failure
     }
   } catch (error) {
     console.error("Logout error:", error);
-    // Handle error
   }
 };
-
-
-
 </script>
+
+<style scoped>
+</style>
