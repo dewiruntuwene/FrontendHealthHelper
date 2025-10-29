@@ -174,7 +174,7 @@ const login = async () => {
             <!-- Register link -->
             <p class="text-center text-sm text-slate-600 dark:text-slate-400">
               Not registered?
-              <router-link to="/register" class="font-medium text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400">Register</router-link>
+              <router-link to="/Register" class="font-medium text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400">Register</router-link>
             </p>
           </form>
 
