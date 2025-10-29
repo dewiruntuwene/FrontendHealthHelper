@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Navbar from "../components/Navbar.vue";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import axios from "axios";
 
 const plannerData = ref<any[]>([]);
@@ -26,8 +26,15 @@ const fetchPlannerData = async () => {
   }
 };
 
+const isDemo = computed(() => {
+  const token = localStorage.getItem('token') || '';
+  return token.startsWith('demo.');
+});
+
 onMounted(() => {
-  fetchPlannerData();
+  if (!isDemo.value) {
+    fetchPlannerData();
+  }
 });
 </script>
 
@@ -36,7 +43,8 @@ onMounted(() => {
   <div class="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 px-4 pb-10 pt-24 dark:from-gray-950 dark:to-gray-900">
     <div class="mx-auto w-full max-w-6xl">
       <h1 class="mb-6 text-2xl font-semibold text-slate-900 dark:text-slate-100">Your Plans</h1>
-      <div v-if="plannerData.length === 0" class="rounded-xl border border-slate-200 bg-white/80 p-6 text-slate-600 shadow-sm dark:border-gray-800 dark:bg-gray-900/70 dark:text-slate-300">Loading planner data...</div>
+      <div v-if="isDemo" class="rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-800 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">Demo mode: connect backend to view planner data.</div>
+      <div v-else-if="plannerData.length === 0" class="rounded-xl border border-slate-200 bg-white/80 p-6 text-slate-600 shadow-sm dark:border-gray-800 dark:bg-gray-900/70 dark:text-slate-300">Loading planner data...</div>
       <div v-else class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="planner in plannerData" :key="planner.id" class="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-md transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900/80">
           <div class="mb-4 flex items-center justify-between">
