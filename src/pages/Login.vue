@@ -53,7 +53,7 @@ const login = async () => {
     localStorage.setItem("token", token);
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-    router.push("/Chat");
+    router.push("/Planner");
   } catch (error) {
     console.error("Error:", error);
     if (axios.isAxiosError(error) && error.response) {
@@ -74,6 +74,14 @@ const login = async () => {
   } finally {
     isSubmitting.value = false;
   }
+};
+
+const demoLogin = () => {
+  const payload = { sub: 'demo', role: 'user', exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 };
+  const token = `demo.${btoa(JSON.stringify(payload))}`;
+  localStorage.setItem('token', token);
+  axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  router.push('/Planner');
 };
 </script>
 
