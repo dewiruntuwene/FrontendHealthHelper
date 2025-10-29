@@ -179,6 +179,8 @@ const demoLogin = () => {
               <span>Login to your account</span>
             </button>
 
+            <button type="button" @click="demoLogin" class="inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-slate-200 dark:hover:bg-gray-700">Continue as guest</button>
+
             <!-- Register link -->
             <p class="text-center text-sm text-slate-600 dark:text-slate-400">
               Not registered?
