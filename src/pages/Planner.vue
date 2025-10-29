@@ -51,7 +51,7 @@ onMounted(() => {
 
           <div>
             <h4 class="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">Exercise Plan</h4>
-            <div v-html="formatText(planner.exercise_plan)" class="prose prose-sm prose-slate dark:prose-invert"></div>
+            <div v-html="formatText(planner.exercise_plan)" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></div>
           </div>
         </div>
       </div>
