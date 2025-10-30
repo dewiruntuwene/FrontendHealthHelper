@@ -30,7 +30,10 @@ import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
-    redirect: '/Login',
+    redirect: () => {
+      const hasToken = typeof window !== 'undefined' && !!localStorage.getItem('token');
+      return hasToken ? '/Planner' : '/Login';
+    },
   },
   {
     path: '/Login',
